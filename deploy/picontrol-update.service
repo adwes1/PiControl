@@ -1,0 +1,9 @@
+[Unit]
+Description=PiControl refresh APT package metadata
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/apt-get -o APT::Update::Error-Mode=any update
+ExecStopPost=/usr/bin/systemctl kill --kill-whom=main --signal=USR1 picontrol-agent.service
+TimeoutStartSec=10min

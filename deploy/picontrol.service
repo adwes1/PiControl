@@ -1,0 +1,29 @@
+[Unit]
+Description=PiControl web
+After=picontrol-agent.service
+Wants=picontrol-agent.service
+Requires=picontrol.socket
+
+[Service]
+User=picontrol
+Group=picontrol
+WorkingDirectory=/opt/picontrol/app
+ExecStart=/usr/bin/python3 -BEus web.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=-/run/docker.sock -/opt/caddy /var/lib/picontrol
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryMax=96M
+TasksMax=32
+Restart=on-failure

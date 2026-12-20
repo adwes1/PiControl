@@ -1,0 +1,12 @@
+[Unit]
+Description=PiControl Caddy socket
+
+[Socket]
+ListenStream=/opt/picontrol/bridge/http.sock
+SocketUser=picontrol
+SocketGroup=picontrol-caddy
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,33 @@
+# Documentation addresses only. Install a customized copy outside this repository.
+host = "control.home.arpa"
+username = "operator"
+network = "192.0.2.0/24"
+setup_ip = "192.0.2.20"
+server_ip = "192.0.2.10"
+proxy_targets = ["192.0.2.10", "192.0.2.30"]
+
+[labels]
+control = "PiControl"
+filter = "AdGuard Home"
+health = "Uptime Kuma"
+automation = "Home Assistant"
+
+[adguard]
+port = 4433
+user = "operator"
+ca_file = "/etc/picontrol/dns-ca.crt"
+password_file = "/etc/picontrol/dns-password"
+
+[backup]
+# Empty UUID disables access to the backup volume.
+uuid = ""
+mount = "/mnt/backup"
+repository = "/mnt/backup/restic"
+password_file = "/etc/picontrol/backup-password"
+unit = "host-backup"
+lock = "/run/lock/host-backup.lock"
+
+[services]
+kuma_database = "/var/lib/uptime-kuma/kuma.db"
+caddy_ca = "/etc/picontrol/proxy-ca.crt"
+caddyfile = "/opt/caddy/Caddyfile"

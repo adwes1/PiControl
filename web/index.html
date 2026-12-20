@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1016">
+  <title>PiControl</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="auth" class="center">
+    <section class="panel auth-box">
+      <div class="brand"><img src="/icon.svg" alt="">PiControl</div>
+      <p id="connecting" role="status">Verbindung wird hergestellt …</p>
+      <noscript>Bitte aktiviere JavaScript für PiControl.</noscript>
+      <form method="post" id="login" hidden>
+        <h1>Anmelden</h1>
+        <label>Benutzername<input name="username" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+        <label>Passwort<input type="password" name="password" autocomplete="current-password" required></label>
+        <p role="alert" class="bad" hidden></p>
+        <button class="primary">Anmelden</button>
+      </form>
+    </section>
+  </div>
+  <div id="shell" hidden>
+    <a class="skip" href="#content">Zum Inhalt</a>
+    <button id="shade" data-action="close-nav" aria-label="Menü schließen" tabindex="-1" hidden></button>
+    <aside id="sidebar" aria-label="Hauptmenü">
+      <a class="brand" href="#overview"><img src="/icon.svg" alt="">PiControl</a>
+      <nav aria-label="Bereiche"></nav>
+      <button id="account" data-action="account"></button>
+    </aside>
+    <main>
+      <header></header>
+      <div id="notice" role="alert" hidden></div>
+      <div id="content" tabindex="-1"></div>
+    </main>
+  </div>
+  <dialog aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

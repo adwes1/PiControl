@@ -1,0 +1,10 @@
+control.home.arpa {
+    tls internal
+    @outside not remote_ip 192.0.2.0/24
+    respond @outside 403
+    reverse_proxy unix//etc/caddy/picontrol/http.sock {
+        header_up X-PiControl-IP {http.request.remote.host}
+    }
+}
+
+import /etc/caddy/picontrol/routes.caddy
